@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royani Villa & Restaurant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f5f5f5;
+      color: #222;
+    }
+
+    header {
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+      url('https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1600&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      height: 100vh;
+      color: white;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 8%;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 999;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: #d4af37;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #d4af37;
+    }
+
+    .btn {
+      background: #d4af37;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 30px;
+      cursor: pointer;
+      color: white;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #b9962f;
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero-content h1 {
+      font-size: 64px;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      font-size: 20px;
+      margin-bottom: 30px;
+      max-width: 700px;
+    }
+
+    section {
+      padding: 100px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #666;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .feature-card h3 {
+      margin-bottom: 15px;
+      color: #d4af37;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .menu-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .menu-content {
+      padding: 25px;
+    }
+
+    .menu-content h3 {
+      margin-bottom: 10px;
+    }
+
+    .price {
+      color: #d4af37;
+      font-weight: 700;
+      font-size: 20px;
+      margin: 10px 0 20px;
+    }
+
+    .order-box {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+      font-size: 16px;
+    }
+
+    .payment-methods {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .payment-card {
+      background: #fafafa;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      flex: 1;
+      text-align: center;
+      min-width: 140px;
+    }
+
+    .payment-card.active {
+      border-color: #d4af37;
+      background: #fff8e1;
+    }
+
+    .login-box {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    footer {
+      background: #111;
+      color: white;
+      padding: 40px 8%;
+      text-align: center;
+    }
+
+    .success-message {
+      margin-top: 20px;
+      padding: 15px;
+      background: #d4edda;
+      color: #155724;
+      border-radius: 12px;
+      display: none;
+    }
+
+    @media(max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero-content h1 {
+        font-size: 42px;
+      }
+
+      .hero-content p {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">Royani <span>Villa & Restaurant</span></div>
+
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#orders">Orders</a></li>
+        <li><a href="#payment">Payment</a></li>
+        <li><a href="#signin">Sign In</a></li>
+        <li><a href="#signup">Sign Up</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero" id="home">
+      <div class="hero-content">
+        <h1>Luxury Villa Dining Experience</h1>
+        <p>
+          Pesan makanan langsung dari villa Anda dan nikmati layanan antar makanan premium dari Royani Restaurant.
+        </p>
+        <button class="btn" onclick="scrollToMenu()">Order Now</button>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-title">
+      <h2>Why Choose Us</h2>
+      <p>Experience luxury dining directly from your villa.</p>
+    </div>
+
+    <div class="features">
+      <div class="feature-card">
+        <h3>Villa Delivery</h3>
+        <p>Makanan diantar langsung ke villa tanpa perlu datang ke restaurant.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>Luxury Dining</h3>
+        <p>Nikmati menu premium dengan kualitas terbaik.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>Fast Service</h3>
+        <p>Pesanan diproses dengan cepat dan efisien.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>Secure Payment</h3>
+        <p>Pembayaran aman menggunakan berbagai metode pembayaran.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="section-title">
+      <h2>Popular Menu</h2>
+      <p>Pilih menu favorit Anda.</p>
+    </div>
+
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1200&auto=format&fit=crop" alt="Pizza">
+        <div class="menu-content">
+          <h3>Italian Pizza</h3>
+          <p>Pizza premium dengan topping terbaik.</p>
+          <div class="price">Rp 120.000</div>
+          <button class="btn" onclick="selectMenu('Italian Pizza')">Order</button>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?q=80&w=1200&auto=format&fit=crop" alt="Burger">
+        <div class="menu-content">
+          <h3>Luxury Burger</h3>
+          <p>Burger juicy dengan beef premium.</p>
+          <div class="price">Rp 95.000</div>
+          <button class="btn" onclick="selectMenu('Luxury Burger')">Order</button>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1516684732162-798a0062be99?q=80&w=1200&auto=format&fit=crop" alt="Steak">
+        <div class="menu-content">
+          <h3>Beef Steak</h3>
+          <p>Steak lembut dengan saus spesial.</p>
+          <div class="price">Rp 185.000</div>
+          <button class="btn" onclick="selectMenu('Beef Steak')">Order</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="orders">
+    <div class="section-title">
+      <h2>Place Your Order</h2>
+      <p>Isi detail pesanan Anda.</p>
+    </div>
+
+    <div class="order-box">
+      <div class="form-group">
+        <label>Nama Customer</label>
+        <input type="text" id="customerName" placeholder="Masukkan nama Anda">
+      </div>
+
+      <div class="form-group">
+        <label>Nomor Villa</label>
+        <input type="text" id="villaNumber" placeholder="Contoh: Villa 03">
+      </div>
+
+      <div class="form-group">
+        <label>Menu</label>
+        <select id="menuSelect">
+          <option>Italian Pizza</option>
+          <option>Luxury Burger</option>
+          <option>Beef Steak</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Catatan Tambahan</label>
+        <textarea rows="4" placeholder="Tambahkan catatan..."></textarea>
+      </div>
+
+      <button class="btn" onclick="submitOrder()">Submit Order</button>
+
+      <div class="success-message" id="successMessage">
+        Pesanan berhasil dibuat dan sedang diproses.
+      </div>
+    </div>
+  </section>
+
+  <section id="payment">
+    <div class="section-title">
+      <h2>Payment Methods</h2>
+      <p>Pilih metode pembayaran Anda.</p>
+    </div>
+
+    <div class="order-box">
+      <div class="payment-methods">
+
+        <div class="payment-card" onclick="selectPayment(this)">
+          Credit Card
+        </div>
+
+        <div class="payment-card" onclick="selectPayment(this)">
+          Bank Transfer
+        </div>
+
+        <div class="payment-card" onclick="selectPayment(this)">
+          QRIS
+        </div>
+
+        <div class="payment-card" onclick="selectPayment(this)">
+          Cash
+        </div>
+
+      </div>
+
+      <br>
+      <button class="btn">Pay Now</button>
+    </div>
+  </section>
+
+  <section id="signin">
+    <div class="section-title">
+      <h2>Customer Sign In</h2>
+      <p>Masuk untuk melihat pesanan Anda.</p>
+    </div>
+
+    <div class="login-box">
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="example@email.com">
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" placeholder="********">
+      </div>
+
+      <button class="btn" style="width:100%;">Sign In</button>
+
+    </div>
+  </section>
+
+  <section id="signup">
+    <div class="section-title">
+      <h2>Create Account</h2>
+      <p>Daftar untuk memesan makanan dari villa Anda.</p>
+    </div>
+
+    <div class="login-box">
+
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="signupName" placeholder="Masukkan nama lengkap">
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="signupEmail" placeholder="example@email.com">
+      </div>
+
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="text" id="signupPhone" placeholder="+62 812 xxxx xxxx">
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="signupPassword" placeholder="********">
+      </div>
+
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" id="signupConfirmPassword" placeholder="********">
+      </div>
+
+      <button class="btn" style="width:100%;" onclick="signup()">
+        Sign Up
+      </button>
+
+      <div class="success-message" id="signupMessage">
+        Account berhasil dibuat!
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <h3>Royani Villa & Restaurant</h3>
+    <p>Luxury dining experience directly from your villa.</p>
+    <br>
+    <p>© 2026 Royani Villa & Restaurant. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+
+    function scrollToMenu() {
+      document.getElementById('menu').scrollIntoView({
+        behavior: 'smooth'
+      });
+    }
+
+    function selectMenu(menuName) {
+      document.getElementById('menuSelect').value = menuName;
+      document.getElementById('orders').scrollIntoView({
+        behavior: 'smooth'
+      });
+    }
+
+    function submitOrder() {
+      const customerName = document.getElementById('customerName').value;
+      const villaNumber = document.getElementById('villaNumber').value;
+
+      if(customerName === '' || villaNumber === '') {
+        alert('Mohon lengkapi data pesanan!');
+        return;
+      }
+
+      document.getElementById('successMessage').style.display = 'block';
+    }
+
+    function selectPayment(element) {
+      const cards = document.querySelectorAll('.payment-card');
+
+      cards.forEach(card => {
+        card.classList.remove('active');
+      });
+
+      element.classList.add('active');
+    }
+
+    function signup() {
+
+      const name = document.getElementById('signupName').value;
+      const email = document.getElementById('signupEmail').value;
+      const phone = document.getElementById('signupPhone').value;
+      const password = document.getElementById('signupPassword').value;
+      const confirmPassword = document.getElementById('signupConfirmPassword').value;
+
+      if (
+        name === '' ||
+        email === '' ||
+        phone === '' ||
+        password === '' ||
+        confirmPassword === ''
+      ) {
+        alert('Mohon lengkapi semua data!');
+        return;
+      }
+
+      if(password !== confirmPassword) {
+        alert('Password tidak sama!');
+        return;
+      }
+
+      document.getElementById('signupMessage').style.display = 'block';
+
+      const userData = {
+        name,
+        email,
+        phone,
+        password
+      };
+
+      localStorage.setItem('royaniUser', JSON.stringify(userData));
+
+      console.log('User Registered:', userData);
+    }
+
+  </script>
+
+</body>
+</html>
